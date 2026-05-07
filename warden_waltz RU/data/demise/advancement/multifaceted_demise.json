@@ -1,0 +1,61 @@
+{
+  "display": {
+    "title": {
+      "text": "Смертельный вальс с тишиной",
+      "color": "dark_aqua",
+      "bold": true
+    },
+    "description": "Убей Вардена, Светящегося, Опутанного, Замедленного, Слизневого и заряженным ветровым зарядом.",
+    "icon": {
+      "id": "minecraft:sculk_catalyst",
+      "count": 1
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "parent": "minecraft:adventure/kill_a_mob",
+  "criteria": {
+    "killed_warden": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "minecraft:warden",
+              "effects": {
+                "minecraft:glowing": {},
+                "minecraft:weaving": {},
+                "minecraft:oozing": {},
+                "minecraft:wind_charged": {},
+                "minecraft:slowness": {}
+              }
+            }
+          }
+        ],
+        "killing_blow": {
+          "condition": "minecraft:damage_source_properties",
+          "predicate": {
+            "tags": [
+              {
+                "id": "minecraft:is_player_attack",
+                "expected": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "experience": 3000
+  },
+  "requirements": [
+    [
+      "killed_warden"
+    ]
+  ]
+}
